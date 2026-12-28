@@ -1,0 +1,112 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin Utama",
+      "email": "admin@gmail.com",
+      "password": "123",
+      "role": "admin",
+      "permissions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "name": "budi",
+      "email": "budi@gmail.com",
+      "password": "123",
+      "role": "user",
+      "permissions": [
+        "read"
+      ],
+      "id": "UIGfIOuKnIQ"
+    }
+  ],
+  "dosen": [
+    {
+      "id": "1",
+      "nidn": "0612058801",
+      "nama": "Dr. Syaifur Rohman",
+      "prodi": "Teknik Informatika",
+      "status": true,
+      "maxSks": 12
+    },
+    {
+      "id": "2",
+      "nidn": "0612058802",
+      "nama": "Budi Santoso, M.Kom",
+      "prodi": "Sistem Informasi",
+      "status": true,
+      "maxSks": 12
+    }
+  ],
+  "matakuliah": [
+    {
+      "id": "1",
+      "kode": "A11.64706",
+      "nama": "Pemrograman Sisi Klien",
+      "sks": 3,
+      "semester": 4
+    },
+    {
+      "id": "2",
+      "kode": "A11.64302",
+      "nama": "Basis Data",
+      "sks": 4,
+      "semester": 3
+    }
+  ],
+  "mahasiswa": [
+    {
+      "nim": "20211001",
+      "nama": "Rina Amelia",
+      "status": true,
+      "maxSks": 5,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "nim": "20211002",
+      "nama": "Andi Pratama",
+      "status": true,
+      "maxSks": 24
+    },
+    {
+      "id": "3",
+      "nim": "20211003",
+      "nama": "Siti Rahma",
+      "status": false,
+      "maxSks": 20
+    }
+  ],
+  "kelas": [
+    {
+      "kode": "123",
+      "nama": "matkul test crud",
+      "ruang": "h.78",
+      "kuota": 40,
+      "mataKuliahId": "2",
+      "dosenId": "1",
+      "mahasiswaIds": [
+        "1"
+      ],
+      "id": "3Y577gX_72g"
+    },
+    {
+      "kode": "a11",
+      "nama": "maatkil",
+      "ruang": "h89",
+      "kuota": 40,
+      "mataKuliahId": "1",
+      "dosenId": "1",
+      "mahasiswaIds": [
+        "2",
+        "3"
+      ],
+      "id": "Tk_JH_jYGxk"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

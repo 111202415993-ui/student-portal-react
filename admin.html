@@ -1,0 +1,179 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Mahasiswa</title>
+  <link rel="stylesheet" href="/src/input.css">
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="flex w-48 shrink-0 flex-col bg-blue-950 text-white sm:w-56">
+      <div class="px-5 py-6">
+        <h1 class="text-xl font-bold">Admin</h1>
+      </div>
+
+      <nav class="space-y-2 px-3">
+        <a href="#dashboard"
+           class="block rounded-md px-4 py-3 text-sm text-blue-100 hover:bg-blue-900">
+          🏠 Dashboard
+        </a>
+        <a href="admin.html"
+           class="block rounded-md bg-blue-900 px-4 py-3 text-sm font-semibold text-white">
+          🎓 Mahasiswa
+        </a>
+        <a href="index.html"
+           class="block rounded-md px-4 py-3 text-sm text-blue-100 hover:bg-blue-900">
+          ↪ Keluar
+        </a>
+      </nav>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="flex min-w-0 flex-1 flex-col">
+
+      <!-- HEADER -->
+      <header class="flex h-16 items-center justify-between bg-white px-5 shadow-sm sm:px-8">
+        <h2 class="text-lg font-bold">Mahasiswa</h2>
+        <div class="flex size-10 items-center justify-center rounded-full bg-slate-200 text-lg">
+          👤
+        </div>
+      </header>
+
+      <!-- TABEL -->
+      <main class="flex-1 p-5 sm:p-8">
+        <section class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <h3 class="font-bold text-slate-800">Daftar Mahasiswa</h3>
+
+            <label for="modal"
+              class="cursor-pointer rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+              + Tambah Mahasiswa
+            </label>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left text-sm">
+              <thead class="bg-blue-900 text-white">
+                <tr>
+                  <th class="px-4 py-3">NIM</th>
+                  <th class="px-4 py-3">Nama</th>
+                  <th class="px-4 py-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3">20211002</td>
+                  <td class="px-4 py-3">Andi Pratama</td>
+                  <td class="px-4 py-3">
+                    <div class="flex justify-center gap-2">
+                      <label for="modal" class="cursor-pointer rounded bg-amber-400 px-3 py-1.5 text-xs text-white">Edit</label>
+                      <button type="button" class="rounded bg-red-600 px-3 py-1.5 text-xs text-white">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3">20211003</td>
+                  <td class="px-4 py-3">Siti Rahma</td>
+                  <td class="px-4 py-3">
+                    <div class="flex justify-center gap-2">
+                      <label for="modal" class="cursor-pointer rounded bg-amber-400 px-3 py-1.5 text-xs text-white">Edit</label>
+                      <button type="button" class="rounded bg-red-600 px-3 py-1.5 text-xs text-white">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3">20211004</td>
+                  <td class="px-4 py-3">Budi Santoso</td>
+                  <td class="px-4 py-3">
+                    <div class="flex justify-center gap-2">
+                      <label for="modal" class="cursor-pointer rounded bg-amber-400 px-3 py-1.5 text-xs text-white">Edit</label>
+                      <button type="button" class="rounded bg-red-600 px-3 py-1.5 text-xs text-white">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3">20211005</td>
+                  <td class="px-4 py-3">Dewi Anggraini</td>
+                  <td class="px-4 py-3">
+                    <div class="flex justify-center gap-2">
+                      <label for="modal" class="cursor-pointer rounded bg-amber-400 px-3 py-1.5 text-xs text-white">Edit</label>
+                      <button type="button" class="rounded bg-red-600 px-3 py-1.5 text-xs text-white">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3">20211001</td>
+                  <td class="px-4 py-3">Rina Amelia</td>
+                  <td class="px-4 py-3">
+                    <div class="flex justify-center gap-2">
+                      <label for="modal" class="cursor-pointer rounded bg-amber-400 px-3 py-1.5 text-xs text-white">Edit</label>
+                      <button type="button" class="rounded bg-red-600 px-3 py-1.5 text-xs text-white">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="bg-white px-4 py-4 text-center text-xs text-slate-500">
+        © 2025 Admin Dashboard. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL TANPA JAVASCRIPT -->
+  <input type="checkbox" id="modal" class="peer hidden">
+
+  <div class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 opacity-0 transition-opacity peer-checked:pointer-events-auto peer-checked:opacity-100">
+    <section role="dialog" aria-modal="true"
+      class="w-full max-w-md rounded-lg bg-white shadow-2xl">
+
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <h2 class="font-bold">Tambah Mahasiswa</h2>
+        <label for="modal" class="cursor-pointer text-xl text-slate-500">×</label>
+      </div>
+
+      <form action="#" method="get" class="space-y-4 p-5">
+        <div>
+          <label for="nim" class="mb-2 block text-sm font-medium">NIM</label>
+          <input id="nim" name="nim" type="text" required
+            class="w-full rounded-md border border-slate-300 px-3 py-2.5 focus:border-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label for="nama" class="mb-2 block text-sm font-medium">Nama</label>
+          <input id="nama" name="nama" type="text" required
+            class="w-full rounded-md border border-slate-300 px-3 py-2.5 focus:border-blue-500 focus:outline-none">
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <label for="modal"
+            class="cursor-pointer rounded-md bg-slate-400 px-4 py-2.5 text-sm font-medium text-white">
+            Batal
+          </label>
+          <button type="submit"
+            class="rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+            Simpan
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+</body>
+</html>

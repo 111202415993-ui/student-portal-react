@@ -1,0 +1,76 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Student Portal</title>
+  <link href="/src/input.css" rel="stylesheet" />
+</head>
+
+<body class="min-h-screen bg-slate-100 flex items-center justify-center p-5">
+  <main class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl sm:p-10">
+    <h1 class="mb-8 text-center text-3xl font-bold tracking-tight text-blue-600">
+      Login
+    </h1>
+
+    <form action="admin.html" method="get" class="space-y-5">
+      <div>
+        <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">
+          Email
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Masukkan email"
+          required
+          class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+      </div>
+
+      <div>
+        <label for="password" class="mb-2 block text-sm font-semibold text-slate-700">
+          Password
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Masukkan password"
+          required
+          class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center gap-2 text-slate-600">
+          <input
+            type="checkbox"
+            name="remember"
+            class="size-4 accent-blue-600"
+          />
+          Ingat saya
+        </label>
+        <a href="#lupa-password" class="font-medium text-blue-500 hover:text-blue-700">
+          Lupa password?
+        </a>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
+      >
+        Login
+      </button>
+    </form>
+
+    <p class="mt-5 text-center text-sm text-slate-500">
+      Belum punya akun?
+      <a href="#daftar" class="font-semibold text-blue-500 hover:text-blue-700">
+        Daftar
+      </a>
+    </p>
+  </main>
+</body>
+</html>

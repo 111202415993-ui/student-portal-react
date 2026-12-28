@@ -1,0 +1,250 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas 2 - Data Mahasiswa</title>
+  <link rel="stylesheet" href="/src/input.css">
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <header class="bg-blue-950 px-6 py-6 text-white shadow-lg">
+    <div class="mx-auto max-w-7xl">
+      <p class="text-sm text-blue-200">Pemrograman Sisi Klien</p>
+      <h1 class="mt-1 text-2xl font-bold">Manajemen Data Mahasiswa</h1>
+      <p class="mt-2 text-sm text-blue-100">Tugas 2 — Object dan Array of Objects</p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-6 p-4 sm:p-8">
+    <!-- RINGKASAN -->
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <article class="rounded-xl bg-white p-5 shadow-sm">
+        <p class="text-sm text-slate-500">Total Mahasiswa</p>
+        <p id="jumlah" class="mt-2 text-3xl font-bold text-blue-700">0</p>
+      </article>
+
+      <article class="rounded-xl bg-white p-5 shadow-sm">
+        <p class="text-sm text-slate-500">Mahasiswa Aktif</p>
+        <p id="aktif" class="mt-2 text-3xl font-bold text-green-600">0</p>
+      </article>
+
+      <article class="rounded-xl bg-white p-5 shadow-sm">
+        <p class="text-sm text-slate-500">Mahasiswa Tidak Aktif</p>
+        <p id="tidakAktif" class="mt-2 text-3xl font-bold text-red-600">0</p>
+      </article>
+    </section>
+
+    <!-- FORM TAMBAH -->
+    <section class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+      <h2 class="text-lg font-bold">Tambah Mahasiswa</h2>
+      <p class="mt-1 text-sm text-slate-500">Masukkan data mahasiswa dan nilai akademik.</p>
+
+      <form id="formMahasiswa" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <label for="nim" class="mb-1 block text-sm font-medium">NIM</label>
+          <input id="nim" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500">
+        </div>
+
+        <div>
+          <label for="nama" class="mb-1 block text-sm font-medium">Nama</label>
+          <input id="nama" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500">
+        </div>
+
+        <div>
+          <label for="tugas" class="mb-1 block text-sm font-medium">Nilai Tugas</label>
+          <input id="tugas" type="number" min="0" max="100" value="80" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500">
+        </div>
+
+        <div>
+          <label for="uts" class="mb-1 block text-sm font-medium">Nilai UTS</label>
+          <input id="uts" type="number" min="0" max="100" value="80" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500">
+        </div>
+
+        <div>
+          <label for="uas" class="mb-1 block text-sm font-medium">Nilai UAS</label>
+          <input id="uas" type="number" min="0" max="100" value="80" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500">
+        </div>
+
+        <div>
+          <label for="status" class="mb-1 block text-sm font-medium">Status</label>
+          <select id="status" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5">
+            <option value="true">Aktif</option>
+            <option value="false">Tidak Aktif</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3">
+          <button type="submit" class="rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">
+            + Tambah Mahasiswa
+          </button>
+        </div>
+      </form>
+
+      <p id="pesan" role="status" class="mt-4 text-sm font-medium"></p>
+    </section>
+
+    <!-- DAFTAR MAHASISWA -->
+    <section class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">Daftar Mahasiswa</h2>
+          <p class="mt-1 text-sm text-slate-500">Data, nilai, kategori, IPS, dan status mahasiswa.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="urutNim" class="rounded-lg bg-slate-700 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800">Urutkan NIM</button>
+          <button id="urutStatus" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700">Urutkan Status</button>
+          <button id="hapusSemua" class="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700">Hapus Semua</button>
+        </div>
+      </div>
+
+      <div class="mt-5 overflow-x-auto">
+        <table class="w-full min-w-[900px] text-left text-sm">
+          <thead class="bg-blue-950 text-white">
+            <tr>
+              <th class="px-4 py-3">NIM</th>
+              <th class="px-4 py-3">Nama</th>
+              <th class="px-4 py-3">Tugas</th>
+              <th class="px-4 py-3">UTS</th>
+              <th class="px-4 py-3">UAS</th>
+              <th class="px-4 py-3">Total</th>
+              <th class="px-4 py-3">Kategori</th>
+              <th class="px-4 py-3">IPS</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelMahasiswa" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <p id="infoKosong" class="hidden py-8 text-center text-slate-500">Belum ada data mahasiswa.</p>
+    </section>
+  </main>
+
+  <script src="/src/tugas2.js"></script>
+  <script>
+    const tabel = document.getElementById("tabelMahasiswa");
+    const pesan = document.getElementById("pesan");
+
+    function tampilkanPesan(teks, berhasil = true) {
+      pesan.textContent = teks;
+      pesan.className = "mt-4 text-sm font-medium " +
+        (berhasil ? "text-green-700" : "text-red-600");
+    }
+
+    function render() {
+      const data = Mahasiswa.show();
+
+      tabel.replaceChildren();
+
+      document.getElementById("jumlah").textContent =
+        ListMahasiswa.jumlahMahasiswa();
+
+      const statistik = ListMahasiswa.jumlahAktifTidak();
+      document.getElementById("aktif").textContent = statistik.aktif;
+      document.getElementById("tidakAktif").textContent = statistik.tidakAktif;
+
+      document.getElementById("infoKosong").classList.toggle(
+        "hidden", data.length > 0
+      );
+
+      data.forEach(m => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50";
+
+        const values = [
+          m.nim, m.nama, m.tugas, m.uts, m.uas,
+          m.total, m.kategori, m.ips.toFixed(1),
+          m.status ? "Aktif" : "Tidak Aktif"
+        ];
+
+        values.forEach((value, index) => {
+          const td = document.createElement("td");
+          td.className = "px-4 py-3";
+
+          if (index === 8) {
+            const badge = document.createElement("span");
+            badge.className = m.status
+              ? "rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700"
+              : "rounded-full bg-red-100 px-2 py-1 text-xs font-medium text-red-700";
+            badge.textContent = value;
+            td.appendChild(badge);
+          } else {
+            td.textContent = value;
+          }
+
+          tr.appendChild(td);
+        });
+
+        const aksi = document.createElement("td");
+        aksi.className = "px-4 py-3";
+
+        const hapus = document.createElement("button");
+        hapus.type = "button";
+        hapus.textContent = "Hapus";
+        hapus.className = "rounded bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700";
+
+        hapus.addEventListener("click", () => {
+          if (confirm("Hapus mahasiswa " + m.nama + "?")) {
+            tampilkanPesan(Mahasiswa.deleteById(m.nim));
+            render();
+          }
+        });
+
+        aksi.appendChild(hapus);
+        tr.appendChild(aksi);
+        tabel.appendChild(tr);
+      });
+    }
+
+    document.getElementById("formMahasiswa").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const hasil = Mahasiswa.add({
+        nim: document.getElementById("nim").value.trim(),
+        nama: document.getElementById("nama").value.trim(),
+        tugas: Number(document.getElementById("tugas").value),
+        uts: Number(document.getElementById("uts").value),
+        uas: Number(document.getElementById("uas").value),
+        status: document.getElementById("status").value === "true"
+      });
+
+      const berhasil = hasil === "Mahasiswa berhasil ditambahkan.";
+      tampilkanPesan(hasil, berhasil);
+
+      if (berhasil) {
+        event.target.reset();
+        document.getElementById("tugas").value = 80;
+        document.getElementById("uts").value = 80;
+        document.getElementById("uas").value = 80;
+        render();
+      }
+    });
+
+    document.getElementById("urutNim").addEventListener("click", () => {
+      ListMahasiswa.sortByNIM();
+      render();
+      tampilkanPesan("Data berhasil diurutkan berdasarkan NIM.");
+    });
+
+    document.getElementById("urutStatus").addEventListener("click", () => {
+      ListMahasiswa.sortByStatus();
+      render();
+      tampilkanPesan("Mahasiswa aktif ditampilkan terlebih dahulu.");
+    });
+
+    document.getElementById("hapusSemua").addEventListener("click", () => {
+      if (confirm("Yakin ingin menghapus semua data mahasiswa?")) {
+        Mahasiswa.clear();
+        render();
+        tampilkanPesan("Semua data mahasiswa telah dihapus.");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
